@@ -6,7 +6,9 @@ import { useState } from 'react';
 
 export const TalkPage = () => {
   const { id } = useParams();
-  const { data: talk, mutate } = useGetOneWithSuspsense('talks', id!, { expand: 'conference,assignee' });
+  const { data: talk, mutate } = useGetOneWithSuspsense('talks', id!, {
+    expand: 'conference,assignee',
+  });
   const [isPublishing, setIsPublishing] = useState(false);
 
   const [isCorrectionTimeDialogOpen, setIsCorrectionTimeDialogOpen] = useState(false);
@@ -112,17 +114,19 @@ export const TalkPage = () => {
                 </>
               )}
 
-              {!talk.assignee && <Button
-                type="button"
-                onClick={async () => {
-                  await pb
-                    .collection('talks')
-                    .update(talk.id, { assignee: pb.authStore.record?.id });
-                  mutate();
-                }}
-              >
-                Claim
-              </Button>}
+              {!talk.assignee && !['in_progress', 'todo'].includes(talk.transcribee_state) && (
+                <Button
+                  type="button"
+                  onClick={async () => {
+                    await pb
+                      .collection('talks')
+                      .update(talk.id, { assignee: pb.authStore.record?.id });
+                    mutate();
+                  }}
+                >
+                  Claim
+                </Button>
+              )}
 
               <Button
                 type="button"
@@ -132,11 +136,11 @@ export const TalkPage = () => {
                     await pb.send(`api/talks/${talk.id}/publish`, {
                       method: 'POST',
                     });
-                    window.alert("Talk published!");
+                    window.alert('Talk published!');
                     mutate();
                   } catch (error) {
-                    window.alert("Error: Publishing failed");
-                  } finally{
+                    window.alert('Error: Publishing failed');
+                  } finally {
                     setIsPublishing(false);
                   }
                 }}
