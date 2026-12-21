@@ -14,14 +14,24 @@ function App() {
         <h1 className="text-2xl font-bold pl-8">
           <Link to="/">C3Subtitles Baggage Claim</Link>
         </h1>
-        {auth.loggedIn && (
-          <Link
-            className="relative overflow-hidden w-9 h-9 mr-4 rounded-full bg-[linear-gradient(#819fd9_60%,#4767e1_70%)]"
-            to="/user"
+        <div className="flex items-center gap-6 mr-4">
+          <a
+            className="bg-white/5 hover:bg-white/10 py-1 px-3 rounded-lg border border-white/20"
+            href="https://github.com/bugbakery/transcribee-voctoweb-glue-2/wiki/how-to-create-subtitles"
+            target="_blank"
+            rel="noopener"
           >
-            <div className="absolute text-[35px] -top-1 w-full text-center">🍿</div>
-          </Link>
-        )}
+            How-To
+          </a>
+          {auth.loggedIn && (
+            <Link
+              className="relative overflow-hidden w-9 h-9 rounded-full bg-[linear-gradient(#819fd9_60%,#4767e1_70%)]"
+              to="/user"
+            >
+              <div className="absolute text-[35px] -top-1 w-full text-center">🍿</div>
+            </Link>
+          )}
+        </div>
       </header>
       <AppMain />
       <ScrollRestoration />

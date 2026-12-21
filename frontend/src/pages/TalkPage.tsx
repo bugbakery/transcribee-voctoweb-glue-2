@@ -96,6 +96,7 @@ export const TalkPage = () => {
                       }
                       target="_blank"
                       className="bg-white/80 border border-white text-black hover:bg-white text-sm font-semibold py-1 px-2 rounded-lg"
+                      rel="noopener"
                     >
                       Open Editor
                     </a>
