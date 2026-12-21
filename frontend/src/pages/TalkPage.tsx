@@ -22,7 +22,7 @@ export const TalkPage = () => {
         onClose={() => setIsCorrectionTimeDialogOpen(false)}
       >
         <input
-          placeholder="13:12"
+          placeholder="hh:mm:ss"
           className="w-full border rounded p-2"
           value={correctedUntilInput}
           onChange={(e) => setCorrectedUntilInput(e.target.value)}
