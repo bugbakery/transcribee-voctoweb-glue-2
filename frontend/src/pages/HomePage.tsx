@@ -30,11 +30,11 @@ export function HomePage() {
 
   function sortOrder(state: string) {
     if (!state) return 0;
-    if (state == 'todo') return 8;
-    if (state == 'needs correction') return 3;
-    if (state == 'done') return 7;
-    if (state == 'preparing') return 6;
-    if (state.startsWith('partially corrected')) return 2;
+    if (state.startsWith('partially corrected')) return 1;
+    if (state == 'needs correction') return 2;
+    if (state == 'preparing') return 3;
+    if (state == 'new') return 4;
+    if (state == 'done') return 5;
     return 0;
   }
 
