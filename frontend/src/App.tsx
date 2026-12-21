@@ -12,7 +12,7 @@ function App() {
     <>
       <header className="flex justify-between items-center h-14 mb-4 border-b border-t border-white/20 border-b-white/8 bg-[#1d1817] sticky top-0 z-100">
         <h1 className="text-2xl font-bold pl-8">
-          <Link to="/">C3Subtitles Baggage Claim</Link>
+          <Link to="/">40C3 Subtitles Baggage Claim</Link>
         </h1>
         <div className="flex items-center gap-6 mr-4">
           <a
