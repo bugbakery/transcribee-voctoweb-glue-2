@@ -8,17 +8,16 @@ import { useEffect, useState } from 'react';
 export function HomePage() {
   const navigate = useNavigate();
 
-  const { data: conferences } = useGetFullListWithSuspense(
-    'conferences',
-    {
-      sort: '-name',
-    },
-  );
+  const { data: conferences } = useGetFullListWithSuspense('conferences', {
+    sort: '-name',
+  });
 
-  const [selectedConference, setSelectedConference] = useState(localStorage.getItem('conference') || conferences[0].name);
+  const [selectedConference, setSelectedConference] = useState(
+    localStorage.getItem('conference') || conferences[0].name,
+  );
   useEffect(() => {
     localStorage.setItem('conference', selectedConference);
-  }, [selectedConference])
+  }, [selectedConference]);
 
   const { data: talks } = useGetFullList('talks', {
     filter: `conference.name="${selectedConference}"`,
@@ -30,21 +29,19 @@ export function HomePage() {
 
   function sortOrder(state: string) {
     if (!state) return 0;
-    if (state.startsWith('partially corrected')) return 1;
-    if (state == 'needs correction') return 2;
-    if (state == 'preparing') return 3;
-    if (state == 'new') return 4;
-    if (state == 'done') return 5;
-    return 0;
+    return [
+      'partially edited',
+      'needs editing',
+      'preparing',
+      'in preparation queue',
+      'done',
+    ].indexOf(state);
   }
 
   function stateColor(state: string) {
-    if (!state) return 'bg-yellow-300';
-    if (state == 'unclear') return 'bg-gray-300';
-    if (state == 'new') return 'bg-gray-300';
-    if (state == 'preparing') return 'bg-gray-300';
+    if (['needs editing', 'partially edited'].includes(state)) return 'bg-yellow-300';
     if (state == 'done') return 'bg-green-300';
-    return 'bg-yellow-300';
+    return 'bg-gray-300';
   }
 
   return (
@@ -54,7 +51,11 @@ export function HomePage() {
         the end :)
       </p>
       Event:{' '}
-      <select className="form-select rounded-lg px-3 py-1 border border-white/30 bg-white/5" value={selectedConference} onChange={(e) => setSelectedConference(e.target.value)}>
+      <select
+        className="form-select rounded-lg px-3 py-1 border border-white/30 bg-white/5"
+        value={selectedConference}
+        onChange={(e) => setSelectedConference(e.target.value)}
+      >
         {conferences?.map((c) => {
           return <option value={c.name}>{c.name}</option>;
         })}
@@ -74,12 +75,12 @@ export function HomePage() {
                 let state = 'unclear';
 
                 if (talk.transcribee_state === 'done' && talk.corrected_until_secs == 0) {
-                  state = 'needs correction';
+                  state = 'needs editing';
                 } else if (
                   talk.transcribee_state === 'done' &&
                   talk.corrected_until_secs < talk.duration_secs
                 ) {
-                  state = `partially corrected`;
+                  state = `partially edited`;
                 } else if (
                   talk.transcribee_state === 'done' &&
                   talk.corrected_until_secs === talk.duration_secs
@@ -88,7 +89,7 @@ export function HomePage() {
                 } else if (talk.transcribee_state === 'in_progress') {
                   state = `preparing`;
                 } else if (talk.transcribee_state === 'todo') {
-                  state = `new`;
+                  state = `in preparation queue`;
                 }
                 return { ...talk, state } as RecordModel & { state: keyof typeof sortOrder };
               })
