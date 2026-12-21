@@ -1,14 +1,27 @@
-import { useGetFullList } from '../pb';
+import { useGetFullList, useGetFullListWithSuspense } from '../pb';
 import { Link } from '../components/Link';
 import { useNavigate } from 'react-router';
 import type { RecordModel } from 'pocketbase';
 import { cn } from '../cn';
+import { useEffect, useState } from 'react';
 
 export function HomePage() {
   const navigate = useNavigate();
 
+  const { data: conferences } = useGetFullListWithSuspense(
+    'conferences',
+    {
+      sort: '-name',
+    },
+  );
+
+  const [selectedConference, setSelectedConference] = useState(localStorage.getItem('conference') || conferences[0].name);
+  useEffect(() => {
+    localStorage.setItem('conference', selectedConference);
+  }, [selectedConference])
+
   const { data: talks } = useGetFullList('talks', {
-    filter: 'conference.name="39c3"',
+    filter: `conference.name="${selectedConference}"`,
     expand: 'assignee',
     fields:
       'id,title,transcribee_state,assignee,expand.assignee,date,duration_secs,corrected_until_secs',
@@ -36,7 +49,16 @@ export function HomePage() {
 
   return (
     <div className="mx-8">
-      <p className="mt-4 mb-3 text-center">Please only claim talks just before working on them. And don't forget to 'Finish work' at the end :)</p>
+      <p className="mt-4 mb-3 text-center">
+        Please only claim talks just before working on them. And don't forget to 'Finish work' at
+        the end :)
+      </p>
+      Event:{' '}
+      <select className="form-select rounded-lg px-3 py-1 border border-white/30 bg-white/5" value={selectedConference} onChange={(e) => setSelectedConference(e.target.value)}>
+        {conferences?.map((c) => {
+          return <option value={c.name}>{c.name}</option>;
+        })}
+      </select>
       {talks && (
         <div className="w-full mb-8">
           <div className="sticky top-[52px] bg-main-background pt-2">

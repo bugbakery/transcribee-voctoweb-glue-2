@@ -1,4 +1,4 @@
-import { pb, useGetOne } from '../pb';
+import { pb, useGetOneWithSuspsense } from '../pb';
 import { Button } from '../components/Button';
 import { useParams } from 'react-router';
 import { Dialog } from '../components/Dialog';
@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 export const TalkPage = () => {
   const { id } = useParams();
-  const { data: talk, mutate } = useGetOne('talks', id!, { expand: 'conference,assignee' });
+  const { data: talk, mutate } = useGetOneWithSuspsense('talks', id!, { expand: 'conference,assignee' });
   const [isPublishing, setIsPublishing] = useState(false);
 
   const [isCorrectionTimeDialogOpen, setIsCorrectionTimeDialogOpen] = useState(false);
