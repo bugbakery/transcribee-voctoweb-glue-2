@@ -180,6 +180,7 @@ const (
 	TaskTypeModelALIGN             TaskTypeModel = "ALIGN"
 	TaskTypeModelREENCODE          TaskTypeModel = "REENCODE"
 	TaskTypeModelEXPORT            TaskTypeModel = "EXPORT"
+	TaskTypeModelSUBTITLE_REFLOW   TaskTypeModel = "SUBTITLE_REFLOW"
 )
 
 type TaskType3 string

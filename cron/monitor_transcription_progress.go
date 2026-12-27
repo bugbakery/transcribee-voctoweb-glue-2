@@ -79,6 +79,7 @@ func determineTranscribeeState(tasks []transcribee_api.TaskResponse) string {
 
 	var transcribeTask *transcribee_api.TaskResponse
 	var speakerIdentificationTask *transcribee_api.TaskResponse
+	var reflowTask *transcribee_api.TaskResponse
 
 	// Find the transcribe and speaker identification tasks
 	for i := range tasks {
@@ -87,6 +88,8 @@ func determineTranscribeeState(tasks []transcribee_api.TaskResponse) string {
 			transcribeTask = task
 		} else if task.TaskType == transcribee_api.TaskTypeModelIDENTIFY_SPEAKERS {
 			speakerIdentificationTask = task
+		} else if task.TaskType == transcribee_api.TaskTypeModelSUBTITLE_REFLOW {
+			reflowTask = task
 		}
 	}
 
@@ -114,6 +117,16 @@ func determineTranscribeeState(tasks []transcribee_api.TaskResponse) string {
 
 	// If speaker identification is not completed yet, we're still in progress
 	if speakerIdentificationTask.State != transcribee_api.TaskStateCOMPLETED {
+		return "in_progress"
+	}
+
+	// If there's no reflow task, but speaker id is done, we're done
+	if reflowTask == nil {
+		return "done"
+	}
+
+	// If reflow is not completed yet, we're still in progress
+	if reflowTask.State != transcribee_api.TaskStateCOMPLETED {
 		return "in_progress"
 	}
 
