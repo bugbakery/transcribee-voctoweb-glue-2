@@ -204,6 +204,25 @@ func (api *TranscribeeApi) Export(docID string, format string, includeSpeakerNam
 	return string(b), nil
 }
 
+func (api *TranscribeeApi) ReflowDocument(docID string) (string, error) {
+	url := fmt.Sprintf("%s/api/v1/documents/%s/subtitle_reflow/", api.baseURL, docID)
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return "", err
+	}
+	resp, err := api.doRequest(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	b, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return "", err
+	}
+	return string(b), nil
+}
+
 func (api *TranscribeeApi) CreateShareUrl(docID string) (string, error) {
 	shareToken, err := api.CreateShareToken(docID, &CreateShareToken{
 		CanWrite: true,

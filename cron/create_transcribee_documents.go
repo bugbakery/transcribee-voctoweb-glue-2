@@ -145,6 +145,15 @@ func createTranscribeeDocumentCron(app *pocketbase.PocketBase, vocApi *voc_api.V
 				continue
 			}
 
+			// schedule the reflow task
+			go func() {
+				ret, err := transcribeeApi.ReflowDocument(document.ID)
+				log.Printf("Got reflow return value: %v", ret)
+				if err != nil {
+					log.Printf("Error scheduling reflow for transcribee document: %v", err)
+				}
+			}()
+
 			// Update talk record with transcribee information
 			talkRecord.Set("transcribee_id", document.ID)
 			transcribeeUrl, err := transcribeeApi.CreateShareUrl(document.ID)
