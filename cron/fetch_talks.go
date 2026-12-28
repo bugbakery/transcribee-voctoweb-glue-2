@@ -62,6 +62,10 @@ func fetchTalksCron(app *pocketbase.PocketBase, vocApi *voc_api.VocApi) error {
 				continue
 			}
 
+			if talk.Duration == 0 {
+				continue
+			}
+
 			talkRecord := core.NewRecord(talksCollection)
 			talkRecord.Set("conference", conference.Id)
 			talkRecord.Set("media_talk_id", talk.Guid)
