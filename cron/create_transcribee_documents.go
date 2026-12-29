@@ -90,7 +90,7 @@ func createTranscribeeDocumentCron(app *pocketbase.PocketBase, vocApi *voc_api.V
 			var selectedRecording *voc_api.Recording
 			for i := range talk.Recordings {
 				recording := &talk.Recordings[i]
-				if strings.HasPrefix(recording.MimeType, "video/") {
+				if strings.HasPrefix(recording.MimeType, "video/") && !strings.HasSuffix(recording.MimeType, "codecs=av01") {
 					if !recording.HighQuality { // QUICKFIX: not falling back to high quality until we stream the request
 						selectedRecording = recording
 					}
