@@ -63,6 +63,7 @@ func fetchTalksCron(app *pocketbase.PocketBase, vocApi *voc_api.VocApi) error {
 			}
 
 			if talk.Duration == 0 {
+				log.Printf("Skipping talk '%s' since duration is zero", talkSummary.Title)
 				continue
 			}
 
